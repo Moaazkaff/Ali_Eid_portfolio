@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ali Eid — Full Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0d1117;
+    --bg2: #161b22;
+    --bg3: #1c2128;
+    --border: #30363d;
+    --accent: #2f81f7;
+    --accent2: #58a6ff;
+    --text: #e6edf3;
+    --text2: #8b949e;
+    --text3: #656d76;
+    --green: #3fb950;
+    --radius: 12px;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    height: 64px;
+    background: rgba(13, 17, 23, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+
+  .nav-logo span { color: var(--accent2); }
+
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text2);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-cta {
+    background: var(--accent);
+    color: #fff !important;
+    padding: 0.45rem 1.1rem;
+    border-radius: 6px;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--accent2) !important; color: #fff !important; }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 22px; height: 2px; background: var(--text); border-radius: 2px; transition: 0.3s; }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 80px 5% 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(47, 129, 247, 0.12);
+    border: 1px solid rgba(47, 129, 247, 0.3);
+    color: var(--accent2);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.35rem 0.9rem;
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    color: var(--text);
+  }
+
+  .hero-title .name { color: var(--accent2); }
+
+  .hero-subtitle {
+    font-size: 1.05rem;
+    color: var(--text2);
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+  }
+
+  .hero-btns {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    padding: 0.75rem 1.8rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background 0.2s, transform 0.2s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-2px); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    padding: 0.75rem 1.8rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: 1px solid var(--border);
+    transition: border-color 0.2s, transform 0.2s, background 0.2s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+
+  .btn-secondary:hover { border-color: var(--accent); background: rgba(47,129,247,0.06); transform: translateY(-2px); }
+
+  /* Code window */
+  .hero-code {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+
+  .code-bar {
+    background: var(--bg3);
+    padding: 0.75rem 1rem;
+    display: flex; align-items: center; gap: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .dot.r { background: #ff5f57; }
+  .dot.y { background: #ffbd2e; }
+  .dot.g { background: #28ca41; }
+
+  .code-filename {
+    margin-left: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--text3);
+  }
+
+  .code-body {
+    padding: 1.5rem;
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+    line-height: 1.8;
+    color: var(--text2);
+  }
+
+  .c-kw { color: #ff79c6; }
+  .c-class { color: #8be9fd; }
+  .c-str { color: #f1fa8c; }
+  .c-prop { color: #50fa7b; }
+  .c-val { color: #bd93f9; }
+  .c-comment { color: #6272a4; }
+
+  /* ─── SECTION COMMONS ─── */
+  section { padding: 100px 5%; }
+
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent2);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 1rem;
+  }
+
+  .section-desc {
+    color: var(--text2);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 3.5rem;
+  }
+
+  /* ─── ABOUT ─── */
+  #about { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-avatar-wrap {
+    display: flex; justify-content: center;
+  }
+
+  .avatar-ring {
+    width: 240px; height: 240px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #7c3aed);
+    padding: 3px;
+    position: relative;
+  }
+
+  .avatar-inner {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    background: var(--bg2);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display);
+    font-size: 5rem;
+    font-weight: 700;
+    color: var(--accent2);
+  }
+
+  .about-text p {
+    color: var(--text2);
+    line-height: 1.8;
+    margin-bottom: 1.2rem;
+  }
+
+  .about-stats {
+    display: flex; gap: 2.5rem; margin-top: 2rem; flex-wrap: wrap;
+  }
+
+  .stat-item {
+    display: flex; flex-direction: column;
+  }
+
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--accent2);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.82rem;
+    color: var(--text3);
+    margin-top: 0.25rem;
+  }
+
+  /* ─── SKILLS ─── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .skill-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+  }
+
+  .skill-card-icon {
+    font-size: 1.8rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .skill-card h3 {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+  }
+
+  .skill-tags {
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+  }
+
+  .tag {
+    background: rgba(47, 129, 247, 0.1);
+    border: 1px solid rgba(47, 129, 247, 0.2);
+    color: var(--accent2);
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0.25rem 0.65rem;
+    border-radius: 4px;
+  }
+
+  /* ─── PROJECTS ─── */
+  #projects { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.8rem;
+    transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+    display: flex; flex-direction: column;
+  }
+
+  .project-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-6px);
+    box-shadow: 0 12px 40px rgba(47,129,247,0.12);
+  }
+
+  .proj-header {
+    display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 1rem;
+  }
+
+  .proj-icon {
+    font-size: 2rem;
+  }
+
+  .proj-links {
+    display: flex; gap: 0.6rem;
+  }
+
+  .proj-link {
+    color: var(--text3);
+    text-decoration: none;
+    transition: color 0.2s;
+    display: flex; align-items: center;
+  }
+
+  .proj-link:hover { color: var(--accent2); }
+
+  .proj-link svg { width: 20px; height: 20px; }
+
+  .project-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.6rem;
+  }
+
+  .project-card p {
+    font-size: 0.9rem;
+    color: var(--text2);
+    line-height: 1.6;
+    flex: 1;
+    margin-bottom: 1.2rem;
+  }
+
+  .proj-stack {
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+  }
+
+  .proj-tag {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--text2);
+    font-size: 0.72rem;
+    font-weight: 500;
+    padding: 0.2rem 0.55rem;
+    border-radius: 4px;
+  }
+
+  /* ─── RESUME ─── */
+  .resume-box {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 2rem; flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+
+  .resume-box h3 {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .resume-box p { color: var(--text2); font-size: 0.9rem; }
+
+  .timeline { position: relative; }
+
+  .timeline::before {
+    content: '';
+    position: absolute; left: 11px; top: 0; bottom: 0;
+    width: 2px; background: var(--border);
+  }
+
+  .tl-item {
+    display: flex; gap: 1.5rem; margin-bottom: 2rem;
+    position: relative;
+  }
+
+  .tl-dot {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--bg2); border: 2px solid var(--accent);
+    flex-shrink: 0; margin-top: 3px; z-index: 1;
+  }
+
+  .tl-content h4 {
+    font-family: var(--font-display);
+    font-size: 1rem; font-weight: 600; color: var(--text);
+    margin-bottom: 0.2rem;
+  }
+
+  .tl-meta {
+    font-size: 0.8rem; color: var(--accent2); margin-bottom: 0.4rem;
+    font-weight: 500;
+  }
+
+  .tl-content p {
+    font-size: 0.88rem; color: var(--text2); line-height: 1.6;
+  }
+
+  /* ─── CONTACT ─── */
+  #contact { background: var(--bg2); border-top: 1px solid var(--border); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .contact-links {
+    display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem;
+  }
+
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .contact-link:hover { border-color: var(--accent); transform: translateX(4px); }
+
+  .contact-link-icon {
+    width: 40px; height: 40px; border-radius: 8px;
+    background: rgba(47,129,247,0.12);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .contact-link-info small {
+    display: block; color: var(--text3); font-size: 0.75rem; margin-bottom: 0.15rem;
+  }
+
+  .contact-link-info strong {
+    font-size: 0.9rem;
+  }
+
+  /* Form */
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+
+  .form-group label {
+    font-size: 0.8rem; font-weight: 500; color: var(--text2);
+  }
+
+  .form-group input,
+  .form-group textarea {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    padding: 0.75rem 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: none;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus { border-color: var(--accent); }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: var(--text3); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+    color: var(--text3);
+    font-size: 0.85rem;
+    background: var(--bg);
+  }
+
+  footer a { color: var(--text3); text-decoration: none; }
+  footer a:hover { color: var(--accent2); }
+
+  /* ─── SCROLL ANIMATION ─── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-code { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .nav-links.open {
+      display: flex; flex-direction: column;
+      position: fixed; top: 64px; left: 0; right: 0;
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 5%;
+      gap: 1.2rem;
+    }
+    .hamburger { display: flex; }
+    .form-row { grid-template-columns: 1fr; }
+    .resume-box { flex-direction: column; }
+    .about-stats { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Ali<span>.</span>Eid</a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#resume">Resume</a></li>
+    <li><a href="#contact" class="nav-cta">Contact Me</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid">
+    <div class="fade-up">
+      <div class="hero-tag">Available for work</div>
+      <h1 class="hero-title">
+        Hi, I'm <span class="name">Ali Eid</span><br />
+        Full Stack Developer
+      </h1>
+      <p class="hero-subtitle">
+        I build robust, scalable web applications using C#, ASP.NET Core, and Angular — turning complex business requirements into clean, maintainable solutions.
+      </p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-primary">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+          View Projects
+        </a>
+        <a href="#contact" class="btn-secondary">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          Get in Touch
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-code fade-up" style="animation-delay:0.2s">
+      <div class="code-bar">
+        <div class="dot r"></div>
+        <div class="dot y"></div>
+        <div class="dot g"></div>
+        <span class="code-filename">DeveloperProfile.cs</span>
+      </div>
+      <div class="code-body">
+        <span class="c-kw">public class</span> <span class="c-class">AliEid</span> : <span class="c-class">IDeveloper</span><br/>
+        {<br/>
+        &nbsp;&nbsp;<span class="c-kw">public string</span> <span class="c-prop">Name</span> = <span class="c-str">"Ali Eid"</span>;<br/>
+        &nbsp;&nbsp;<span class="c-kw">public string</span> <span class="c-prop">Role</span> = <span class="c-str">"Full Stack Developer"</span>;<br/>
+        <br/>
+        &nbsp;&nbsp;<span class="c-kw">public</span> <span class="c-class">List</span>&lt;<span class="c-class">string</span>&gt; <span class="c-prop">Stack</span> = <span class="c-kw">new</span>()<br/>
+        &nbsp;&nbsp;{<br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="c-str">"C#"</span>, <span class="c-str">"ASP.NET Core"</span>,<br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="c-str">"Web API"</span>, <span class="c-str">"EF Core"</span>,<br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="c-str">"Angular"</span>, <span class="c-str">"SQL Server"</span><br/>
+        &nbsp;&nbsp;};<br/>
+        <br/>
+        &nbsp;&nbsp;<span class="c-kw">public bool</span> <span class="c-prop">OpenToWork</span> = <span class="c-val">true</span>;<br/>
+        <br/>
+        &nbsp;&nbsp;<span class="c-comment">// Always writing clean code ✓</span><br/>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner about-grid">
+    <div class="about-avatar-wrap fade-up">
+      <div class="avatar-ring">
+        <div class="avatar-inner">AE</div>
+      </div>
+    </div>
+    <div class="fade-up">
+      <div class="section-label">About Me</div>
+      <h2 class="section-title">Passionate about building great software</h2>
+      <p>I'm a Full Stack Developer specializing in enterprise-grade .NET applications and modern frontend frameworks. I enjoy solving complex problems and building systems that are both powerful and easy to maintain.</p>
+      <p>My backend expertise centers around <strong>C#, ASP.NET Core, Web API,</strong> and <strong>Entity Framework</strong> with <strong>SQL Server</strong>, while on the frontend I work with <strong>Angular, HTML, CSS,</strong> and <strong>JavaScript</strong>. I have hands-on experience designing multi-tier architectures and implementing robust data models.</p>
+      <p>When I'm not coding, I'm exploring new system design patterns and contributing to real-world projects that solve actual user problems.</p>
+      <div class="about-stats">
+        <div class="stat-item">
+          <div class="stat-num">3+</div>
+          <div class="stat-label">Projects Shipped</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">8+</div>
+          <div class="stat-label">Technologies</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Clean Code</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="fade-up">
+      <div class="section-label">Expertise</div>
+      <h2 class="section-title">Skills & Technologies</h2>
+      <p class="section-desc">A curated set of tools and technologies I use to build production-ready applications.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card fade-up">
+        <div class="skill-card-icon">⚙️</div>
+        <h3>Backend Development</h3>
+        <div class="skill-tags">
+          <span class="tag">C#</span>
+          <span class="tag">ASP.NET Core</span>
+          <span class="tag">Web API</span>
+          <span class="tag">Entity Framework</span>
+          <span class="tag">REST APIs</span>
+          <span class="tag">3-Tier Architecture</span>
+        </div>
+      </div>
+      <div class="skill-card fade-up">
+        <div class="skill-card-icon">🖥️</div>
+        <h3>Frontend Development</h3>
+        <div class="skill-tags">
+          <span class="tag">Angular</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">HTML5</span>
+          <span class="tag">CSS3</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Responsive Design</span>
+        </div>
+      </div>
+      <div class="skill-card fade-up">
+        <div class="skill-card-icon">🗄️</div>
+        <h3>Databases</h3>
+        <div class="skill-tags">
+          <span class="tag">SQL Server</span>
+          <span class="tag">T-SQL</span>
+          <span class="tag">Database Design</span>
+          <span class="tag">Stored Procedures</span>
+          <span class="tag">EF Migrations</span>
+        </div>
+      </div>
+      <div class="skill-card fade-up">
+        <div class="skill-card-icon">🛠️</div>
+        <h3>Tools & Practices</h3>
+        <div class="skill-tags">
+          <span class="tag">Git & GitHub</span>
+          <span class="tag">Visual Studio</span>
+          <span class="tag">Postman</span>
+          <span class="tag">SSMS</span>
+          <span class="tag">OOP</span>
+          <span class="tag">SOLID Principles</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="fade-up">
+      <div class="section-label">Portfolio</div>
+      <h2 class="section-title">Featured Projects</h2>
+      <p class="section-desc">Real-world applications built with clean architecture and modern .NET practices.</p>
+    </div>
+    <div class="projects-grid">
+
+      <div class="project-card fade-up">
+        <div class="proj-header">
+          <div class="proj-icon">🏦</div>
+          <div class="proj-links">
+            <a href="https://github.com/alieid123" target="_blank" class="proj-link" title="GitHub">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+            </a>
+          </div>
+        </div>
+        <h3>Banking Management System</h3>
+        <p>A robust enterprise-level banking application built with C# and SQL Server using a clean 3-Tier Architecture. Features real-time transaction tracking, bitwise-based role permissions, and secure account management workflows.</p>
+        <div class="proj-stack">
+          <span class="proj-tag">C#</span>
+          <span class="proj-tag">SQL Server</span>
+          <span class="proj-tag">3-Tier Architecture</span>
+          <span class="proj-tag">Bitwise Permissions</span>
+          <span class="proj-tag">Transaction Tracking</span>
+        </div>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="proj-header">
+          <div class="proj-icon">🚗</div>
+          <div class="proj-links">
+            <a href="https://github.com/alieid123" target="_blank" class="proj-link" title="GitHub">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+            </a>
+          </div>
+        </div>
+        <h3>Driving License Management System</h3>
+        <p>A comprehensive system managing the full lifecycle of driving license applications, written and practical tests, renewals, and violations. Designed with modular architecture to support multiple user roles and complex business rules.</p>
+        <div class="proj-stack">
+          <span class="proj-tag">C#</span>
+          <span class="proj-tag">SQL Server</span>
+          <span class="proj-tag">ASP.NET</span>
+          <span class="proj-tag">Lifecycle Management</span>
+          <span class="proj-tag">Role-Based Access</span>
+        </div>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="proj-header">
+          <div class="proj-icon">📋</div>
+          <div class="proj-links">
+            <a href="https://github.com/alieid123" target="_blank" class="proj-link" title="GitHub">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+            </a>
+          </div>
+        </div>
+        <h3>Sallahly (صلحلي)</h3>
+        <p>A system analysis and design project with comprehensive documentation, detailed Class Diagrams, and Sequence Diagrams. Focuses on structured system modeling and best practices for software documentation and planning phases.</p>
+        <div class="proj-stack">
+          <span class="proj-tag">System Analysis</span>
+          <span class="proj-tag">UML Diagrams</span>
+          <span class="proj-tag">Class Diagrams</span>
+          <span class="proj-tag">Sequence Diagrams</span>
+          <span class="proj-tag">Documentation</span>
+        </div>
+      </div>
+
+    </div>
+    <div style="text-align:center; margin-top:2.5rem;" class="fade-up">
+      <a href="https://github.com/alieid123" target="_blank" class="btn-secondary">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+        See All on GitHub
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- RESUME -->
+<section id="resume">
+  <div class="section-inner">
+    <div class="fade-up">
+      <div class="section-label">Resume</div>
+      <h2 class="section-title">Experience & Education</h2>
+      <p class="section-desc">My professional journey as a Full Stack Developer.</p>
+    </div>
+
+    <div class="resume-box fade-up">
+      <div>
+        <h3>Download My CV</h3>
+        <p>Full resume with all experience, projects, and technical skills.</p>
+      </div>
+      <a href="#" class="btn-primary">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        Download CV
+      </a>
+    </div>
+
+    <div class="timeline fade-up">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <h4>Full Stack Developer</h4>
+          <div class="tl-meta">2023 – Present</div>
+          <p>Building enterprise web applications with C#, ASP.NET Core, and Angular. Designing RESTful APIs, implementing 3-tier architectures, and managing SQL Server databases for complex business systems.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <h4>Banking Management System</h4>
+          <div class="tl-meta">Project — C# & SQL Server</div>
+          <p>Designed and implemented a full 3-tier banking application with transaction management, bitwise role permissions, and comprehensive account lifecycle handling.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <h4>Driving License Management System</h4>
+          <div class="tl-meta">Project — C# & SQL Server</div>
+          <p>Built a multi-module system covering applications, tests, renewals, and violations with role-based access control and complex workflow automation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="fade-up">
+      <div class="section-label">Contact</div>
+      <h2 class="section-title">Let's Work Together</h2>
+      <p class="section-desc">Have a project in mind? I'd love to hear about it. Send me a message and I'll get back to you as soon as possible.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="fade-up">
+        <p style="color:var(--text2); line-height:1.7; margin-bottom:0.5rem;">
+          I'm currently open to new opportunities — whether it's a full-time role, freelance project, or a quick technical consultation.
+        </p>
+        <div class="contact-links">
+          <a href="mailto:ali@example.com" class="contact-link">
+            <div class="contact-link-icon">📧</div>
+            <div class="contact-link-info">
+              <small>Email</small>
+              <strong>ali@example.com</strong>
+            </div>
+          </a>
+          <a href="https://github.com/alieid123" target="_blank" class="contact-link">
+            <div class="contact-link-icon">🐙</div>
+            <div class="contact-link-info">
+              <small>GitHub</small>
+              <strong>github.com/alieid123</strong>
+            </div>
+          </a>
+          <a href="https://linkedin.com/in/alieid" target="_blank" class="contact-link">
+            <div class="contact-link-icon">💼</div>
+            <div class="contact-link-info">
+              <small>LinkedIn</small>
+              <strong>linkedin.com/in/alieid</strong>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="fade-up">
+        <div class="contact-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" placeholder="John" />
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" placeholder="Doe" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="john@example.com" />
+          </div>
+          <div class="form-group">
+            <label>Subject</label>
+            <input type="text" placeholder="Project inquiry..." />
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea rows="5" placeholder="Tell me about your project..."></textarea>
+          </div>
+          <button class="btn-primary" style="width:100%; justify-content:center; border:none; cursor:pointer; font-size:0.95rem;">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+            Send Message
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2024 Ali Eid. All rights reserved.</span>
+  <span>Built with ❤️ | <a href="https://github.com/alieid123" target="_blank">GitHub</a></span>
+</footer>
+
+<script>
+  // Hamburger menu
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('nav-links');
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+
+  // Close nav on link click (mobile)
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  // Scroll fade-up animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Active nav highlight on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navAs = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 80) current = s.id;
+    });
+    navAs.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--text)' : '';
+    });
+  });
+</script>
+
+</body>
+</html>
